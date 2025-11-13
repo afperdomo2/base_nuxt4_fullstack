@@ -319,122 +319,130 @@ const getActionItems = (user: {
     </UContainer>
 
     <!-- Modal para crear usuario -->
-    <UModal v-model:open="showCreateModal">
-      <UCard>
-        <template #header>
-          <h3 class="text-lg font-semibold">Crear Nuevo Usuario</h3>
-        </template>
-
-        <form class="space-y-4" @submit.prevent="createUser">
-          <UFormField label="Email" required>
+    <UModal v-model:open="showCreateModal" title="Crear Nuevo Usuario">
+      <template #body>
+        <form class="space-y-5" @submit.prevent="createUser">
+          <UFormField label="Email" required class="w-full">
             <UInput
               v-model="createForm.email"
               type="email"
               placeholder="usuario@ejemplo.com"
               required
+              size="lg"
+              class="w-full"
             />
           </UFormField>
 
-          <UFormField label="Contraseña" required>
+          <UFormField label="Contraseña" required class="w-full">
             <UInput
               v-model="createForm.password"
               type="password"
               placeholder="Contraseña segura"
               required
+              size="lg"
+              class="w-full"
             />
           </UFormField>
 
-          <UFormField label="Nombre (opcional)">
+          <UFormField label="Nombre (opcional)" class="w-full">
             <UInput
               v-model="createForm.name"
               type="text"
               placeholder="Nombre completo"
+              size="lg"
+              class="w-full"
             />
           </UFormField>
-
-          <div class="flex justify-end space-x-3 pt-4">
-            <UButton variant="ghost" @click="closeModals"> Cancelar </UButton>
-            <UButton type="submit" :loading="loading"> Crear Usuario </UButton>
-          </div>
         </form>
-      </UCard>
+      </template>
+
+      <template #footer="{ close }">
+        <div class="flex justify-end gap-3 w-full">
+          <UButton variant="ghost" @click="close" size="lg"> Cancelar </UButton>
+          <UButton :loading="loading" @click="createUser" size="lg"> Crear Usuario </UButton>
+        </div>
+      </template>
     </UModal>
 
     <!-- Modal para editar usuario -->
-    <UModal v-model:open="showEditModal">
-      <UCard>
-        <template #header>
-          <h3 class="text-lg font-semibold">Editar Usuario</h3>
-        </template>
-
-        <form class="space-y-4" @submit.prevent="editUser">
-          <UFormField label="Email" required>
+    <UModal v-model:open="showEditModal" title="Editar Usuario">
+      <template #body>
+        <form class="space-y-5" @submit.prevent="editUser">
+          <UFormField label="Email" required class="w-full">
             <UInput
               v-model="editForm.email"
               type="email"
               placeholder="usuario@ejemplo.com"
               required
+              size="lg"
+              class="w-full"
             />
           </UFormField>
 
-          <UFormField label="Nueva Contraseña (dejar vacío para mantener)">
+          <UFormField label="Nueva Contraseña (dejar vacío para mantener)" class="w-full">
             <UInput
               v-model="editForm.password"
               type="password"
               placeholder="Nueva contraseña"
+              size="lg"
+              class="w-full"
             />
           </UFormField>
 
-          <UFormField label="Nombre (opcional)">
+          <UFormField label="Nombre (opcional)" class="w-full">
             <UInput
               v-model="editForm.name"
               type="text"
               placeholder="Nombre completo"
+              size="lg"
+              class="w-full"
             />
           </UFormField>
-
-          <div class="flex justify-end space-x-3 pt-4">
-            <UButton variant="ghost" @click="closeModals"> Cancelar </UButton>
-            <UButton type="submit" :loading="loading">
-              Actualizar Usuario
-            </UButton>
-          </div>
         </form>
-      </UCard>
+      </template>
+
+      <template #footer="{ close }">
+        <div class="flex justify-end gap-3 w-full">
+          <UButton variant="ghost" @click="close" size="lg"> Cancelar </UButton>
+          <UButton :loading="loading" @click="editUser" size="lg">
+            Actualizar Usuario
+          </UButton>
+        </div>
+      </template>
     </UModal>
 
     <!-- Modal de confirmación para eliminar -->
     <UModal v-model:open="showDeleteModal">
-      <UCard>
-        <template #header>
-          <div class="flex items-center space-x-3">
-            <UIcon
-              name="i-heroicons-exclamation-triangle"
-              class="h-6 w-6 text-red-500"
-            />
-            <h3 class="text-lg font-semibold text-red-600 dark:text-red-400">
-              Eliminar Usuario
-            </h3>
-          </div>
-        </template>
-
-        <div class="space-y-4">
-          <p class="text-gray-600 dark:text-gray-400">
-            ¿Estás seguro de que quieres eliminar al usuario
-            <strong>{{ deletingUser?.email }}</strong
-            >? Esta acción no se puede deshacer.
-          </p>
-
-          <div class="flex justify-end space-x-3 pt-4">
-            <UButton variant="ghost" @click="showDeleteModal = false">
-              Cancelar
-            </UButton>
-            <UButton :loading="loading" color="error" @click="deleteUser">
-              Eliminar Usuario
-            </UButton>
-          </div>
+      <template #header>
+        <div class="flex items-center gap-3">
+          <UIcon
+            name="i-heroicons-exclamation-triangle"
+            class="h-6 w-6 text-red-500"
+          />
+          <h3 class="text-lg font-semibold text-red-600 dark:text-red-400">
+            Eliminar Usuario
+          </h3>
         </div>
-      </UCard>
+      </template>
+
+      <template #body>
+        <p class="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
+          ¿Estás seguro de que quieres eliminar al usuario
+          <strong class="text-gray-900 dark:text-white">{{ deletingUser?.email }}</strong>?
+          Esta acción no se puede deshacer.
+        </p>
+      </template>
+
+      <template #footer="{ close }">
+        <div class="flex justify-end gap-3 w-full">
+          <UButton variant="ghost" @click="close" size="lg">
+            Cancelar
+          </UButton>
+          <UButton :loading="loading" color="error" @click="deleteUser" size="lg">
+            Eliminar Usuario
+          </UButton>
+        </div>
+      </template>
     </UModal>
   </div>
 </template>
