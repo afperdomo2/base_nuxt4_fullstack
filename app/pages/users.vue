@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui';
-
 definePageMeta({
   middleware: 'auth',
 });
@@ -213,31 +211,6 @@ const columns = [
     header: 'Acciones',
   },
 ];
-
-// Items del menú de acciones
-const getActionItems = (user: {
-  id: number;
-  email: string;
-  name: string | null;
-  createdAt: string;
-  updatedAt: string;
-}): DropdownMenuItem[][] => [
-  [
-    {
-      label: 'Editar',
-      icon: 'i-heroicons-pencil',
-      onSelect: () => openEditModal(user),
-    },
-  ],
-  [
-    {
-      label: 'Eliminar',
-      icon: 'i-heroicons-trash',
-      color: 'error',
-      onSelect: () => openDeleteModal(user),
-    },
-  ],
-];
 </script>
 
 <template>
@@ -302,14 +275,26 @@ const getActionItems = (user: {
             </template>
 
             <template #actions-cell="{ row }">
-              <UDropdownMenu :items="getActionItems((row as any).original)">
+              <div class="flex items-center gap-2">
                 <UButton
+                  icon="i-heroicons-pencil"
                   color="neutral"
                   variant="ghost"
-                  icon="i-heroicons-ellipsis-horizontal"
+                  size="sm"
                   square
+                  @click="openEditModal((row as any).original)"
+                  aria-label="Editar usuario"
                 />
-              </UDropdownMenu>
+                <UButton
+                  icon="i-heroicons-trash"
+                  color="error"
+                  variant="ghost"
+                  size="sm"
+                  square
+                  @click="openDeleteModal((row as any).original)"
+                  aria-label="Eliminar usuario"
+                />
+              </div>
             </template>
           </UTable>
         </div>
