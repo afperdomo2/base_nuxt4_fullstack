@@ -59,45 +59,61 @@ async function handleRegister() {
       </template>
 
       <form @submit.prevent="handleRegister" class="space-y-4">
-        <UFormGroup label="Nombre" name="name">
+        <div class="space-y-2">
+          <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Nombre
+          </label>
           <UInput
+            id="name"
             v-model="formData.name"
             type="text"
             placeholder="Tu nombre"
             required
             :disabled="loading"
           />
-        </UFormGroup>
+        </div>
 
-        <UFormGroup label="Email" name="email">
+        <div class="space-y-2">
+          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Email
+          </label>
           <UInput
+            id="email"
             v-model="formData.email"
             type="email"
             placeholder="tu@email.com"
             required
             :disabled="loading"
           />
-        </UFormGroup>
+        </div>
 
-        <UFormGroup label="Contraseña" name="password">
+        <div class="space-y-2">
+          <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Contraseña
+          </label>
           <UInput
+            id="password"
             v-model="formData.password"
             type="password"
             placeholder="••••••••"
             required
             :disabled="loading"
           />
-        </UFormGroup>
+        </div>
 
-        <UFormGroup label="Confirmar Contraseña" name="confirmPassword">
+        <div class="space-y-2">
+          <label for="confirmPassword" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Confirmar Contraseña
+          </label>
           <UInput
+            id="confirmPassword"
             v-model="formData.confirmPassword"
             type="password"
             placeholder="••••••••"
             required
             :disabled="loading"
           />
-        </UFormGroup>
+        </div>
 
         <UAlert
           v-if="error"

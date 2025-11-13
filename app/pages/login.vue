@@ -46,25 +46,33 @@ async function handleLogin() {
       </template>
 
       <form @submit.prevent="handleLogin" class="space-y-4">
-        <UFormGroup label="Email" name="email">
+        <div class="space-y-2">
+          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Email
+          </label>
           <UInput
+            id="email"
             v-model="credentials.email"
             type="email"
             placeholder="tu@email.com"
             required
             :disabled="loading"
           />
-        </UFormGroup>
+        </div>
 
-        <UFormGroup label="Contraseña" name="password">
+        <div class="space-y-2">
+          <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Contraseña
+          </label>
           <UInput
+            id="password"
             v-model="credentials.password"
             type="password"
             placeholder="••••••••"
             required
             :disabled="loading"
           />
-        </UFormGroup>
+        </div>
 
         <UAlert
           v-if="error"
