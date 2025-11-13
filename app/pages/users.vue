@@ -51,10 +51,13 @@ const editForm = reactive({
 async function loadUsers() {
   loading.value = true;
   try {
+    console.log('🔄 Iniciando carga de usuarios...');
     const response = await $fetch('/api/users');
+    console.log('✅ Respuesta recibida:', response);
     users.value = response.data || [];
+    console.log('📊 Usuarios cargados:', users.value.length);
   } catch (error) {
-    console.error('Error al cargar usuarios:', error);
+    console.error('❌ Error al cargar usuarios:', error);
   } finally {
     loading.value = false;
   }
@@ -190,24 +193,24 @@ onMounted(() => {
 // Columnas de la tabla
 const columns = [
   {
-    id: 'id',
-    label: 'ID',
+    accessorKey: 'id',
+    header: 'ID',
   },
   {
-    id: 'email',
-    label: 'Email',
+    accessorKey: 'email',
+    header: 'Email',
   },
   {
-    id: 'name',
-    label: 'Nombre',
+    accessorKey: 'name',
+    header: 'Nombre',
   },
   {
-    id: 'createdAt',
-    label: 'Creado',
+    accessorKey: 'createdAt',
+    header: 'Creado',
   },
   {
     id: 'actions',
-    label: 'Acciones',
+    header: 'Acciones',
   },
 ];
 
@@ -252,13 +255,25 @@ const getActionItems = (user: {
             </p>
           </div>
 
-          <UButton
-            icon="i-heroicons-plus"
-            size="lg"
-            @click="showCreateModal = true"
-          >
-            Nuevo Usuario
-          </UButton>
+          <div class="flex items-center gap-3">
+            <UButton
+              icon="i-heroicons-arrow-path"
+              size="lg"
+              variant="outline"
+              color="neutral"
+              @click="loadUsers"
+              :loading="loading"
+            >
+              Refrescar
+            </UButton>
+            <UButton
+              icon="i-heroicons-plus"
+              size="lg"
+              @click="showCreateModal = true"
+            >
+              Nuevo Usuario
+            </UButton>
+          </div>
         </div>
       </UContainer>
     </div>
@@ -273,19 +288,21 @@ const getActionItems = (user: {
         <!-- Tabla de usuarios -->
         <div class="overflow-x-auto">
           <UTable
-            :rows="users"
+            :data="users"
             :columns="columns"
             :loading="loading"
             class="w-full"
           >
-            <template #createdAt-data="{ row }">
+            <template #createdAt-cell="{ row }">
               <span class="text-sm text-gray-600 dark:text-gray-400">
-                {{ new Date((row as any).createdAt).toLocaleDateString() }}
+                {{
+                  new Date((row as any).original.createdAt).toLocaleDateString()
+                }}
               </span>
             </template>
 
-            <template #actions-data="{ row }">
-              <UDropdownMenu :items="getActionItems(row as any)">
+            <template #actions-cell="{ row }">
+              <UDropdownMenu :items="getActionItems((row as any).original)">
                 <UButton
                   color="neutral"
                   variant="ghost"
@@ -359,7 +376,9 @@ const getActionItems = (user: {
       <template #footer="{ close }">
         <div class="flex justify-end gap-3 w-full">
           <UButton variant="ghost" @click="close" size="lg"> Cancelar </UButton>
-          <UButton :loading="loading" @click="createUser" size="lg"> Crear Usuario </UButton>
+          <UButton :loading="loading" @click="createUser" size="lg">
+            Crear Usuario
+          </UButton>
         </div>
       </template>
     </UModal>
@@ -379,7 +398,10 @@ const getActionItems = (user: {
             />
           </UFormField>
 
-          <UFormField label="Nueva Contraseña (dejar vacío para mantener)" class="w-full">
+          <UFormField
+            label="Nueva Contraseña (dejar vacío para mantener)"
+            class="w-full"
+          >
             <UInput
               v-model="editForm.password"
               type="password"
@@ -428,17 +450,22 @@ const getActionItems = (user: {
       <template #body>
         <p class="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
           ¿Estás seguro de que quieres eliminar al usuario
-          <strong class="text-gray-900 dark:text-white">{{ deletingUser?.email }}</strong>?
-          Esta acción no se puede deshacer.
+          <strong class="text-gray-900 dark:text-white">{{
+            deletingUser?.email
+          }}</strong
+          >? Esta acción no se puede deshacer.
         </p>
       </template>
 
       <template #footer="{ close }">
         <div class="flex justify-end gap-3 w-full">
-          <UButton variant="ghost" @click="close" size="lg">
-            Cancelar
-          </UButton>
-          <UButton :loading="loading" color="error" @click="deleteUser" size="lg">
+          <UButton variant="ghost" @click="close" size="lg"> Cancelar </UButton>
+          <UButton
+            :loading="loading"
+            color="error"
+            @click="deleteUser"
+            size="lg"
+          >
             Eliminar Usuario
           </UButton>
         </div>
