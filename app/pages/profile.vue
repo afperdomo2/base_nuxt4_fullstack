@@ -266,15 +266,6 @@ watch(
           <dl class="space-y-4">
             <div>
               <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">
-                ID de Usuario
-              </dt>
-              <dd class="mt-1 text-sm text-gray-900 dark:text-white">
-                {{ user?.id }}
-              </dd>
-            </div>
-
-            <div>
-              <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">
                 Estado
               </dt>
               <dd class="mt-1">
@@ -295,7 +286,7 @@ watch(
                 <UBadge
                   v-for="role in user?.roles"
                   :key="role"
-                  color="primary"
+                  color="info"
                   variant="subtle"
                 >
                   {{ role }}
