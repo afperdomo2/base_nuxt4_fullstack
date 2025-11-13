@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
 
     // Verificar si el usuario existe
     const existingUser = await prisma.user.findUnique({
-      where: { id: parseInt(id) },
+      where: { id },
     });
 
     if (!existingUser) {
@@ -25,7 +25,7 @@ export default defineEventHandler(async (event) => {
 
     // Eliminar usuario
     await prisma.user.delete({
-      where: { id: parseInt(id) },
+      where: { id },
     });
 
     return {

@@ -32,12 +32,22 @@ export default defineEventHandler(async (event) => {
       })
     }
 
+    // Verificar si el usuario está activo
+    if (!user.isActive) {
+      throw createError({
+        statusCode: 403,
+        message: 'Usuario inactivo. Contacta al administrador.'
+      })
+    }
+
     // Establecer la sesión
     await setUserSession(event, {
       user: {
         id: user.id,
         email: user.email,
         name: user.name,
+        isActive: user.isActive,
+        roles: user.roles,
         createdAt: user.createdAt.toISOString(),
         updatedAt: user.updatedAt.toISOString()
       },
@@ -50,6 +60,8 @@ export default defineEventHandler(async (event) => {
         id: user.id,
         email: user.email,
         name: user.name,
+        isActive: user.isActive,
+        roles: user.roles,
         createdAt: user.createdAt.toISOString(),
         updatedAt: user.updatedAt.toISOString()
       }

@@ -275,6 +275,36 @@ watch(
 
             <div>
               <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                Estado
+              </dt>
+              <dd class="mt-1">
+                <UBadge
+                  :color="user?.isActive ? 'success' : 'error'"
+                  variant="subtle"
+                >
+                  {{ user?.isActive ? 'Activo' : 'Inactivo' }}
+                </UBadge>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                Roles
+              </dt>
+              <dd class="mt-1 flex flex-wrap gap-1">
+                <UBadge
+                  v-for="role in user?.roles"
+                  :key="role"
+                  color="primary"
+                  variant="subtle"
+                >
+                  {{ role }}
+                </UBadge>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">
                 Fecha de Registro
               </dt>
               <dd class="mt-1 text-sm text-gray-900 dark:text-white">

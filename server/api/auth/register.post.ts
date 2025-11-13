@@ -31,7 +31,9 @@ export default defineEventHandler(async (event) => {
       data: {
         email: body.email,
         password: hashedPassword,
-        name: body.name
+        name: body.name,
+        isActive: true,
+        roles: ['user']
       }
     })
 
@@ -40,7 +42,9 @@ export default defineEventHandler(async (event) => {
       user: {
         id: user.id,
         email: user.email,
-        name: user.name
+        name: user.name,
+        isActive: user.isActive,
+        roles: user.roles
       },
       loggedInAt: Date.now()
     })
@@ -50,7 +54,9 @@ export default defineEventHandler(async (event) => {
       user: {
         id: user.id,
         email: user.email,
-        name: user.name
+        name: user.name,
+        isActive: user.isActive,
+        roles: user.roles
       }
     }
   } catch (error) {

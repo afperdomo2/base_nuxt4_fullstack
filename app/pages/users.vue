@@ -25,12 +25,16 @@ const createForm = reactive({
   email: '',
   password: '',
   name: '',
+  isActive: true,
+  roles: ['user'],
 });
 
 const editForm = reactive({
   email: '',
   password: '',
   name: '',
+  isActive: true,
+  roles: [] as string[],
 });
 
 // Cargar usuarios
@@ -52,7 +56,13 @@ async function createUser() {
     await createUserService(createForm);
 
     // Limpiar formulario y cerrar modal
-    Object.assign(createForm, { email: '', password: '', name: '' });
+    Object.assign(createForm, {
+      email: '',
+      password: '',
+      name: '',
+      isActive: true,
+      roles: ['user'],
+    });
     showCreateModal.value = false;
 
     // Recargar lista
@@ -76,9 +86,13 @@ async function editUser() {
       email?: string;
       password?: string;
       name?: string | null;
+      isActive?: boolean;
+      roles?: string[];
     } = {
       email: editForm.email,
       name: editForm.name,
+      isActive: editForm.isActive,
+      roles: editForm.roles,
     };
 
     // Solo incluir password si se proporciona
@@ -127,6 +141,8 @@ function openEditModal(user: User) {
     email: user.email,
     password: '',
     name: user.name || '',
+    isActive: user.isActive,
+    roles: user.roles || [],
   });
   showEditModal.value = true;
 }
@@ -155,6 +171,14 @@ const columns = [
   {
     accessorKey: 'name',
     header: 'Nombre',
+  },
+  {
+    accessorKey: 'isActive',
+    header: 'Estado',
+  },
+  {
+    accessorKey: 'roles',
+    header: 'Roles',
   },
   {
     accessorKey: 'createdAt',
@@ -226,6 +250,28 @@ const columns = [
                   new Date((row as any).original.createdAt).toLocaleDateString()
                 }}
               </span>
+            </template>
+
+            <template #isActive-cell="{ row }">
+              <UBadge
+                :color="(row as any).original.isActive ? 'success' : 'error'"
+                variant="subtle"
+              >
+                {{ (row as any).original.isActive ? 'Activo' : 'Inactivo' }}
+              </UBadge>
+            </template>
+
+            <template #roles-cell="{ row }">
+              <div class="flex flex-wrap gap-1">
+                <UBadge
+                  v-for="role in (row as any).original.roles"
+                  :key="role"
+                  color="primary"
+                  variant="subtle"
+                >
+                  {{ role }}
+                </UBadge>
+              </div>
             </template>
 
             <template #actions-cell="{ row }">
@@ -309,6 +355,20 @@ const columns = [
               class="w-full"
             />
           </UFormField>
+
+          <UFormField label="Estado" class="w-full">
+            <UCheckbox v-model="createForm.isActive" label="Usuario activo" />
+          </UFormField>
+
+          <UFormField label="Roles" class="w-full">
+            <USelectMenu
+              v-model="createForm.roles"
+              :options="['user', 'admin', 'moderator']"
+              multiple
+              placeholder="Seleccionar roles"
+              size="lg"
+            />
+          </UFormField>
         </form>
       </template>
 
@@ -359,13 +419,27 @@ const columns = [
               class="w-full"
             />
           </UFormField>
+
+          <UFormField label="Estado" class="w-full">
+            <UCheckbox v-model="editForm.isActive" label="Usuario activo" />
+          </UFormField>
+
+          <UFormField label="Roles" class="w-full">
+            <USelectMenu
+              v-model="editForm.roles"
+              :options="['user', 'admin', 'moderator']"
+              multiple
+              placeholder="Seleccionar roles"
+              size="lg"
+            />
+          </UFormField>
         </form>
       </template>
 
       <template #footer="{ close }">
         <div class="flex justify-end gap-3 w-full">
-          <UButton variant="ghost" @click="close" size="lg"> Cancelar </UButton>
-          <UButton :loading="loading" @click="editUser" size="lg">
+          <UButton variant="ghost" size="lg" @click="close"> Cancelar </UButton>
+          <UButton :loading="loading" size="lg" @click="editUser">
             Actualizar Usuario
           </UButton>
         </div>
@@ -398,12 +472,12 @@ const columns = [
 
       <template #footer="{ close }">
         <div class="flex justify-end gap-3 w-full">
-          <UButton variant="ghost" @click="close" size="lg"> Cancelar </UButton>
+          <UButton variant="ghost" size="lg" @click="close"> Cancelar </UButton>
           <UButton
             :loading="loading"
             color="error"
-            @click="deleteUser"
             size="lg"
+            @click="deleteUser"
           >
             Eliminar Usuario
           </UButton>

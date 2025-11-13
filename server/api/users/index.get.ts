@@ -7,6 +7,8 @@ export default defineEventHandler(async (event) => {
         id: true,
         email: true,
         name: true,
+        isActive: true,
+        roles: true,
         createdAt: true,
         updatedAt: true,
       },

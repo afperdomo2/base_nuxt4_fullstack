@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
   try {
     const id = getRouterParam(event, 'id');
     const body = await readBody(event);
-    const { email, password, name } = body;
+    const { email, password, name, isActive, roles } = body;
 
     if (!id) {
       throw createError({
@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
 
     // Verificar si el usuario existe
     const existingUser = await prisma.user.findUnique({
-      where: { id: parseInt(id) },
+      where: { id },
     });
 
     if (!existingUser) {
@@ -31,9 +31,13 @@ export default defineEventHandler(async (event) => {
       email?: string;
       name?: string | null;
       password?: string;
+      isActive?: boolean;
+      roles?: string[];
     } = {};
     if (email !== undefined) updateData.email = email;
     if (name !== undefined) updateData.name = name;
+    if (isActive !== undefined) updateData.isActive = isActive;
+    if (roles !== undefined) updateData.roles = roles;
     if (password) {
       updateData.password = await bcrypt.hash(password, 10);
     }
@@ -53,12 +57,14 @@ export default defineEventHandler(async (event) => {
 
     // Actualizar usuario
     const user = await prisma.user.update({
-      where: { id: parseInt(id) },
+      where: { id },
       data: updateData,
       select: {
         id: true,
         email: true,
         name: true,
+        isActive: true,
+        roles: true,
         createdAt: true,
         updatedAt: true,
       },

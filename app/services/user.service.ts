@@ -3,7 +3,7 @@
  * Maneja todas las peticiones relacionadas con usuarios
  */
 
-import type { User } from '#auth-utils';
+import type { User } from '~/types/auth';
 
 export type { User };
 
@@ -11,12 +11,16 @@ export interface CreateUserData {
   email: string;
   password: string;
   name?: string;
+  isActive?: boolean;
+  roles?: string[];
 }
 
 export interface UpdateUserData {
   email?: string;
   password?: string;
   name?: string | null;
+  isActive?: boolean;
+  roles?: string[];
 }
 
 export interface UsersResponse {
@@ -40,7 +44,7 @@ export async function getUsers(): Promise<UsersResponse> {
 /**
  * Obtener un usuario por ID
  */
-export async function getUserById(id: number): Promise<UserResponse> {
+export async function getUserById(id: string): Promise<UserResponse> {
   return await $fetch(`/api/users/${id}`);
 }
 
@@ -58,7 +62,7 @@ export async function createUser(data: CreateUserData): Promise<UserResponse> {
  * Actualizar un usuario
  */
 export async function updateUser(
-  id: number,
+  id: string,
   data: UpdateUserData
 ): Promise<UserResponse> {
   return await $fetch(`/api/users/${id}`, {
@@ -70,7 +74,7 @@ export async function updateUser(
 /**
  * Eliminar un usuario
  */
-export async function deleteUser(id: number): Promise<UserResponse> {
+export async function deleteUser(id: string): Promise<UserResponse> {
   return await $fetch(`/api/users/${id}`, {
     method: 'DELETE',
   });

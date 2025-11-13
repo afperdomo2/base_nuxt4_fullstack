@@ -11,10 +11,12 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement()) @map("id")
+  id        String   @id @default(uuid()) @map("id")
   email     String   @unique @map("email")
   password  String   @map("password")
   name      String?  @map("name")
+  isActive  Boolean  @default(true) @map("is_active")
+  roles     String[] @default(["user"]) @map("roles")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 

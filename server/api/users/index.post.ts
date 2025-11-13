@@ -4,7 +4,7 @@ import bcrypt from 'bcrypt'
 export default defineEventHandler(async (event) => {
   try {
     const body = await readBody(event)
-    const { email, password, name } = body
+    const { email, password, name, isActive, roles } = body
 
     // Validaciones básicas
     if (!email || !password) {
@@ -35,11 +35,15 @@ export default defineEventHandler(async (event) => {
         email,
         password: hashedPassword,
         name: name || null,
+        isActive: isActive !== undefined ? isActive : true,
+        roles: roles || ['user'],
       },
       select: {
         id: true,
         email: true,
         name: true,
+        isActive: true,
+        roles: true,
         createdAt: true,
         updatedAt: true,
       },
