@@ -11,6 +11,8 @@ definePageMeta({
   middleware: 'auth',
 });
 
+const { formatDate, fromNow } = useDatetime();
+
 // Estado reactivo
 const users = ref<User[]>([]);
 const loading = ref(false);
@@ -223,10 +225,11 @@ const columns = [
             class="w-full"
           >
             <template #createdAt-cell="{ row }">
-              <span class="text-sm text-gray-600 dark:text-gray-400">
-                {{
-                  new Date((row as any).original.createdAt).toLocaleDateString()
-                }}
+              <span
+                class="text-sm text-gray-600 dark:text-gray-400"
+                :title="formatDate((row as any).original.createdAt)"
+              >
+                {{ fromNow((row as any).original.createdAt) }}
               </span>
             </template>
 

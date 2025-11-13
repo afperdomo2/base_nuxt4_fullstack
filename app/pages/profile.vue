@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { updateUser } from '~/services/user.service';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { getUserById, updateUser } from '~/services/user.service';
 
 definePageMeta({
   middleware: 'auth',
@@ -7,11 +8,28 @@ definePageMeta({
 
 const { user, fetch: fetchSession } = useUserSession();
 const toast = useToast();
+const { formatDate } = useDatetime();
+
+// Estado de carga
+const loading = ref(false);
+const passwordLoading = ref(false);
+const initialLoading = ref(true);
+
+// Datos del usuario desde el servidor
+const userData = ref<{
+  id: string;
+  name: string | null;
+  email: string;
+  isActive: boolean;
+  roles: string[];
+  createdAt: Date;
+  updatedAt: Date;
+} | null>(null);
 
 // Formulario de perfil
 const profileForm = reactive({
-  name: user.value?.name || '',
-  email: user.value?.email || '',
+  name: '',
+  email: '',
 });
 
 // Formulario de cambio de contraseña
@@ -21,8 +39,32 @@ const passwordForm = reactive({
   confirmPassword: '',
 });
 
-const loading = ref(false);
-const passwordLoading = ref(false);
+// Cargar datos del usuario desde el servidor
+async function loadUserData() {
+  if (!user.value || !(user.value as any)?.id) return;
+
+  initialLoading.value = true;
+  try {
+    const response = await getUserById((user.value as any).id);
+    if (response.data) {
+      userData.value = response.data;
+      // Actualizar formulario con datos del servidor
+      profileForm.name = response.data.name || '';
+      profileForm.email = response.data.email || '';
+    }
+  } catch (error) {
+    const err = error as any;
+    toast.add({
+      title: 'Error',
+      description:
+        err.data?.message || 'No se pudieron cargar los datos del usuario',
+      color: 'error',
+      icon: 'i-heroicons-x-circle',
+    });
+  } finally {
+    initialLoading.value = false;
+  }
+}
 
 // Actualizar perfil
 async function updateProfile() {
@@ -38,6 +80,8 @@ async function updateProfile() {
     if (response.success) {
       // Actualizar la sesión
       await fetchSession();
+      // Recargar datos del usuario
+      await loadUserData();
 
       toast.add({
         title: 'Perfil actualizado',
@@ -115,16 +159,20 @@ async function changePassword() {
   }
 }
 
-// Actualizar formulario cuando cambie el usuario
+// Cargar datos del usuario al montar el componente
+onMounted(() => {
+  loadUserData();
+});
+
+// Actualizar formulario cuando cambie el usuario (en caso de logout/login)
 watch(
   user,
   (newUser) => {
     if (newUser) {
-      profileForm.name = newUser.name || '';
-      profileForm.email = newUser.email || '';
+      loadUserData();
     }
   },
-  { immediate: true }
+  { immediate: false }
 );
 </script>
 
@@ -135,16 +183,16 @@ watch(
       <UContainer class="py-6">
         <div class="flex items-center gap-4">
           <UAvatar
-            :alt="user?.name || user?.email || 'Usuario'"
+            :alt="userData?.name || userData?.email || 'Usuario'"
             size="xl"
-            :text="user?.name || user?.email"
+            :text="userData?.name || userData?.email"
           />
           <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
-              {{ user?.name || 'Mi Perfil' }}
+              {{ userData?.name || 'Mi Perfil' }}
             </h1>
             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-              {{ user?.email }}
+              {{ userData?.email }}
             </p>
           </div>
         </div>
@@ -153,7 +201,14 @@ watch(
 
     <!-- Contenido principal -->
     <UContainer class="py-8">
-      <div class="grid gap-6 lg:grid-cols-2">
+      <div v-if="initialLoading" class="flex justify-center items-center py-12">
+        <UIcon
+          name="i-heroicons-arrow-path"
+          class="w-8 h-8 animate-spin text-blue-500"
+        />
+      </div>
+
+      <div v-else class="grid gap-6 lg:grid-cols-2">
         <!-- Tarjeta de información personal -->
         <UCard>
           <template #header>
@@ -270,10 +325,10 @@ watch(
               </dt>
               <dd class="mt-1">
                 <UBadge
-                  :color="user?.isActive ? 'success' : 'error'"
+                  :color="userData?.isActive ? 'success' : 'error'"
                   variant="subtle"
                 >
-                  {{ user?.isActive ? 'Activo' : 'Inactivo' }}
+                  {{ userData?.isActive ? 'Activo' : 'Inactivo' }}
                 </UBadge>
               </dd>
             </div>
@@ -284,7 +339,7 @@ watch(
               </dt>
               <dd class="mt-1 flex flex-wrap gap-1">
                 <UBadge
-                  v-for="role in user?.roles"
+                  v-for="role in userData?.roles"
                   :key="role"
                   color="info"
                   variant="subtle"
@@ -300,12 +355,8 @@ watch(
               </dt>
               <dd class="mt-1 text-sm text-gray-900 dark:text-white">
                 {{
-                  user?.createdAt
-                    ? new Date(user.createdAt).toLocaleDateString('es-ES', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })
+                  userData?.createdAt
+                    ? formatDate(userData.createdAt, 'DD [de] MMMM [de] YYYY')
                     : 'N/A'
                 }}
               </dd>
@@ -317,12 +368,8 @@ watch(
               </dt>
               <dd class="mt-1 text-sm text-gray-900 dark:text-white">
                 {{
-                  user?.updatedAt
-                    ? new Date(user.updatedAt).toLocaleDateString('es-ES', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })
+                  userData?.updatedAt
+                    ? formatDate(userData.updatedAt, 'DD [de] MMMM [de] YYYY')
                     : 'N/A'
                 }}
               </dd>
