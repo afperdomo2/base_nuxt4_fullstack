@@ -5,8 +5,8 @@ declare module '#auth-utils' {
     name: string | null;
     isActive: boolean;
     roles: string[];
-    createdAt?: string;
-    updatedAt?: string;
+    createdAt: Date;
+    updatedAt: Date;
   }
 
   interface UserSession {

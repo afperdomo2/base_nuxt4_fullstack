@@ -160,34 +160,12 @@ onMounted(() => {
 
 // Columnas de la tabla
 const columns = [
-  {
-    accessorKey: 'id',
-    header: 'ID',
-  },
-  {
-    accessorKey: 'email',
-    header: 'Email',
-  },
-  {
-    accessorKey: 'name',
-    header: 'Nombre',
-  },
-  {
-    accessorKey: 'isActive',
-    header: 'Estado',
-  },
-  {
-    accessorKey: 'roles',
-    header: 'Roles',
-  },
-  {
-    accessorKey: 'createdAt',
-    header: 'Creado',
-  },
-  {
-    id: 'actions',
-    header: 'Acciones',
-  },
+  { accessorKey: 'name', header: 'Nombre' },
+  { accessorKey: 'email', header: 'Email' },
+  { accessorKey: 'roles', header: 'Roles' },
+  { accessorKey: 'isActive', header: 'Estado' },
+  { accessorKey: 'createdAt', header: 'Creado' },
+  { id: 'actions', header: 'Acciones' },
 ];
 </script>
 
@@ -212,8 +190,8 @@ const columns = [
               size="lg"
               variant="outline"
               color="neutral"
-              @click="loadUsers"
               :loading="loading"
+              @click="loadUsers"
             >
               Refrescar
             </UButton>
@@ -266,7 +244,7 @@ const columns = [
                 <UBadge
                   v-for="role in (row as any).original.roles"
                   :key="role"
-                  color="primary"
+                  color="info"
                   variant="subtle"
                 >
                   {{ role }}
@@ -282,8 +260,8 @@ const columns = [
                   variant="ghost"
                   size="sm"
                   square
-                  @click="openEditModal((row as any).original)"
                   aria-label="Editar usuario"
+                  @click="openEditModal((row as any).original)"
                 />
                 <UButton
                   icon="i-heroicons-trash"
@@ -291,8 +269,8 @@ const columns = [
                   variant="ghost"
                   size="sm"
                   square
-                  @click="openDeleteModal((row as any).original)"
                   aria-label="Eliminar usuario"
+                  @click="openDeleteModal((row as any).original)"
                 />
               </div>
             </template>
@@ -374,8 +352,8 @@ const columns = [
 
       <template #footer="{ close }">
         <div class="flex justify-end gap-3 w-full">
-          <UButton variant="ghost" @click="close" size="lg"> Cancelar </UButton>
-          <UButton :loading="loading" @click="createUser" size="lg">
+          <UButton variant="ghost" size="lg" @click="close"> Cancelar </UButton>
+          <UButton :loading="loading" size="lg" @click="createUser">
             Crear Usuario
           </UButton>
         </div>
