@@ -3,13 +3,9 @@
  * Maneja todas las peticiones relacionadas con usuarios
  */
 
-export interface User {
-  id: number;
-  email: string;
-  name: string | null;
-  createdAt: string;
-  updatedAt: string;
-}
+import type { User } from '#auth-utils';
+
+export type { User };
 
 export interface CreateUserData {
   email: string;
@@ -38,18 +34,14 @@ export interface UserResponse {
  * Obtener todos los usuarios
  */
 export async function getUsers(): Promise<UsersResponse> {
-  return await $fetch('/api/users', {
-    method: 'GET',
-  });
+  return await $fetch('/api/users');
 }
 
 /**
  * Obtener un usuario por ID
  */
 export async function getUserById(id: number): Promise<UserResponse> {
-  return await $fetch(`/api/users/${id}`, {
-    method: 'GET',
-  });
+  return await $fetch(`/api/users/${id}`);
 }
 
 /**
@@ -65,7 +57,10 @@ export async function createUser(data: CreateUserData): Promise<UserResponse> {
 /**
  * Actualizar un usuario
  */
-export async function updateUser(id: number, data: UpdateUserData): Promise<UserResponse> {
+export async function updateUser(
+  id: number,
+  data: UpdateUserData
+): Promise<UserResponse> {
   return await $fetch(`/api/users/${id}`, {
     method: 'PUT',
     body: data,

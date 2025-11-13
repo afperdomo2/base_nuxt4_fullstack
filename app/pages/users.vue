@@ -60,9 +60,10 @@ async function createUser() {
 
     // Notificación de éxito
     alert('Usuario creado exitosamente');
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error al crear usuario:', error);
-    alert(error.data?.message || 'Error al crear usuario');
+    const err = error as { data?: { message?: string } };
+    alert(err.data?.message || 'Error al crear usuario');
   }
 }
 
@@ -134,15 +135,6 @@ function openEditModal(user: User) {
 function openDeleteModal(user: User) {
   deletingUser.value = user;
   showDeleteModal.value = true;
-}
-
-// Cerrar modales
-function closeModals() {
-  showCreateModal.value = false;
-  showEditModal.value = false;
-  showDeleteModal.value = false;
-  editingUser.value = null;
-  deletingUser.value = null;
 }
 
 // Cargar usuarios al montar el componente
