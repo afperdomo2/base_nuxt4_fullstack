@@ -44,14 +44,14 @@ const menuItems = [
     <nav class="bg-white dark:bg-gray-800 shadow">
       <UContainer class="py-4">
         <div class="flex items-center justify-between">
-          <div class="flex items-center space-x-8">
-            <h1 class="text-xl font-bold">Mi App</h1>
+          <div class="flex items-center space-x-4 md:space-x-8">
+            <h1 class="text-lg md:text-xl font-bold">Mi App</h1>
 
-            <UHorizontalNavigation :links="menuItems" />
+            <UHorizontalNavigation :links="menuItems" class="hidden md:flex" />
           </div>
 
-          <div class="flex items-center space-x-4">
-            <div class="text-sm">
+          <div class="flex items-center space-x-2 md:space-x-4">
+            <div class="hidden sm:block text-sm">
               <p class="font-medium">{{ user?.name }}</p>
               <p class="text-gray-500 dark:text-gray-400 text-xs">
                 {{ user?.email }}
@@ -64,8 +64,10 @@ const menuItems = [
               icon="i-heroicons-arrow-right-on-rectangle"
               :loading="loading"
               @click="handleLogout"
+              size="sm"
+              class="md:size-default"
             >
-              Cerrar Sesión
+              <span class="hidden md:inline">Cerrar Sesión</span>
             </UButton>
           </div>
         </div>

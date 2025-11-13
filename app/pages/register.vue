@@ -51,9 +51,9 @@ async function handleRegister() {
 
 <template>
   <div
-    class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900"
+    class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-8"
   >
-    <UCard class="w-full max-w-md">
+    <UCard class="w-full max-w-md mx-auto">
       <template #header>
         <h2 class="text-2xl font-bold text-center">Crear Cuenta</h2>
       </template>
@@ -70,6 +70,7 @@ async function handleRegister() {
             placeholder="Tu nombre"
             required
             :disabled="loading"
+            class="w-full"
           />
         </div>
 
@@ -84,6 +85,7 @@ async function handleRegister() {
             placeholder="tu@email.com"
             required
             :disabled="loading"
+            class="w-full"
           />
         </div>
 
@@ -98,6 +100,7 @@ async function handleRegister() {
             placeholder="••••••••"
             required
             :disabled="loading"
+            class="w-full"
           />
         </div>
 
@@ -112,6 +115,7 @@ async function handleRegister() {
             placeholder="••••••••"
             required
             :disabled="loading"
+            class="w-full"
           />
         </div>
 
