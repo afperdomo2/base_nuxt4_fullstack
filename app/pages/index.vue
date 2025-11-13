@@ -47,7 +47,18 @@ const menuItems = [
           <div class="flex items-center space-x-4 md:space-x-8">
             <h1 class="text-lg md:text-xl font-bold">Mi App</h1>
 
-            <UHorizontalNavigation :links="menuItems" class="hidden md:flex" />
+            <nav class="hidden md:flex space-x-6">
+              <NuxtLink
+                v-for="item in menuItems"
+                :key="item.label"
+                :to="item.to"
+                class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                :class="{ 'bg-gray-100 dark:bg-gray-700': $route.path === item.to }"
+              >
+                <UIcon :name="item.icon" class="inline mr-2" />
+                {{ item.label }}
+              </NuxtLink>
+            </nav>
           </div>
 
           <div class="flex items-center space-x-2 md:space-x-4">
