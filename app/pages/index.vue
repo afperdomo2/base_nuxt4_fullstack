@@ -59,7 +59,7 @@ const menuItems = [
             </div>
 
             <UButton
-              color="red"
+              color="error"
               variant="soft"
               icon="i-heroicons-arrow-right-on-rectangle"
               :loading="loading"

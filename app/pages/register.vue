@@ -40,8 +40,9 @@ async function handleRegister() {
 
     // Redirigir al home
     await navigateTo('/');
-  } catch (e: any) {
-    error.value = e.data?.message || 'Error al registrarse';
+  } catch (e: unknown) {
+    const err = e as any
+    error.value = err.data?.message || 'Error al registrarse'
   } finally {
     loading.value = false;
   }
@@ -100,12 +101,12 @@ async function handleRegister() {
 
         <UAlert
           v-if="error"
-          color="red"
+          color="error"
           variant="soft"
           :title="error"
           :close-button="{
             icon: 'i-heroicons-x-mark-20-solid',
-            color: 'red',
+            color: 'error',
             variant: 'link',
           }"
           @close="error = ''"

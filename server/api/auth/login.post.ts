@@ -1,6 +1,5 @@
 import { z } from 'zod'
-import { verifyPassword } from '#auth-utils/server'
-import prisma from '~/server/utils/prisma'
+import prisma from '../../utils/prisma'
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -55,7 +54,7 @@ export default defineEventHandler(async (event) => {
     if (error instanceof z.ZodError) {
       throw createError({
         statusCode: 400,
-        message: error.errors[0].message
+        message: error.issues[0].message
       })
     }
     throw error

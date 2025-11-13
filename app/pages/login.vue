@@ -1,23 +1,23 @@
 <script setup lang="ts">
 definePageMeta({
-  middleware: "guest",
+  middleware: 'guest',
 });
 
 const credentials = reactive({
-  email: "",
-  password: "",
+  email: '',
+  password: '',
 });
 
 const loading = ref(false);
-const error = ref("");
+const error = ref('');
 
 async function handleLogin() {
   loading.value = true;
-  error.value = "";
+  error.value = '';
 
   try {
-    await $fetch("/api/auth/login", {
-      method: "POST",
+    await $fetch('/api/auth/login', {
+      method: 'POST',
       body: credentials,
     });
 
@@ -26,9 +26,10 @@ async function handleLogin() {
     await refreshSession();
 
     // Redirigir al home
-    await navigateTo("/");
-  } catch (e: any) {
-    error.value = e.data?.message || "Error al iniciar sesión";
+    await navigateTo('/');
+  } catch (e: unknown) {
+    const err = e as any;
+    error.value = err.data?.message || 'Error al iniciar sesión';
   } finally {
     loading.value = false;
   }
@@ -67,12 +68,12 @@ async function handleLogin() {
 
         <UAlert
           v-if="error"
-          color="red"
+          color="error"
           variant="soft"
           :title="error"
           :close-button="{
             icon: 'i-heroicons-x-mark-20-solid',
-            color: 'red',
+            color: 'error',
             variant: 'link',
           }"
           @close="error = ''"
