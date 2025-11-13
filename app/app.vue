@@ -3,7 +3,5 @@
     <NuxtRouteAnnouncer />
 
     <NuxtPage />
-
-    <BasicComponent />
   </UApp>
 </template>

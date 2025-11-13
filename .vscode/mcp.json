@@ -2,8 +2,7 @@
   "servers": {
     "nuxt": {
       "type": "http",
-      "url": "https://nuxt.com/mcp",
-      "tools": ["*"]
+      "url": "https://nuxt.com/mcp"
     },
     "nuxt-ui": {
       "type": "http",

@@ -1,0 +1,105 @@
+<script setup lang="ts">
+definePageMeta({
+  middleware: "guest",
+});
+
+const credentials = reactive({
+  email: "",
+  password: "",
+});
+
+const loading = ref(false);
+const error = ref("");
+
+async function handleLogin() {
+  loading.value = true;
+  error.value = "";
+
+  try {
+    await $fetch("/api/auth/login", {
+      method: "POST",
+      body: credentials,
+    });
+
+    // Refrescar la sesión
+    const { fetch: refreshSession } = useUserSession();
+    await refreshSession();
+
+    // Redirigir al home
+    await navigateTo("/");
+  } catch (e: any) {
+    error.value = e.data?.message || "Error al iniciar sesión";
+  } finally {
+    loading.value = false;
+  }
+}
+</script>
+
+<template>
+  <div
+    class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900"
+  >
+    <UCard class="w-full max-w-md">
+      <template #header>
+        <h2 class="text-2xl font-bold text-center">Iniciar Sesión</h2>
+      </template>
+
+      <form @submit.prevent="handleLogin" class="space-y-4">
+        <UFormGroup label="Email" name="email">
+          <UInput
+            v-model="credentials.email"
+            type="email"
+            placeholder="tu@email.com"
+            required
+            :disabled="loading"
+          />
+        </UFormGroup>
+
+        <UFormGroup label="Contraseña" name="password">
+          <UInput
+            v-model="credentials.password"
+            type="password"
+            placeholder="••••••••"
+            required
+            :disabled="loading"
+          />
+        </UFormGroup>
+
+        <UAlert
+          v-if="error"
+          color="red"
+          variant="soft"
+          :title="error"
+          :close-button="{
+            icon: 'i-heroicons-x-mark-20-solid',
+            color: 'red',
+            variant: 'link',
+          }"
+          @close="error = ''"
+        />
+
+        <UButton
+          type="submit"
+          color="primary"
+          block
+          :loading="loading"
+          :disabled="loading"
+        >
+          Iniciar Sesión
+        </UButton>
+
+        <div class="text-center text-sm">
+          <span class="text-gray-600 dark:text-gray-400"
+            >¿No tienes cuenta?</span
+          >
+          <NuxtLink
+            to="/register"
+            class="text-primary-500 hover:text-primary-600 ml-1"
+          >
+            Regístrate aquí
+          </NuxtLink>
+        </div>
+      </form>
+    </UCard>
+  </div>
+</template>
