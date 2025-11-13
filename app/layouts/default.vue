@@ -2,11 +2,23 @@
 import { logout as logoutService } from '~/services/auth.service';
 
 const { loggedIn, user, clear } = useUserSession();
+const route = useRoute();
+
+// Rutas públicas donde no se debe mostrar el navbar
+const publicRoutes = ['/login', '/register'];
+const showNavbar = computed(() => {
+  return loggedIn.value && !publicRoutes.includes(route.path);
+});
 
 async function logout() {
-  await logoutService();
-  clear();
-  await navigateTo('/login');
+  try {
+    await logoutService();
+    clear();
+    // Usar reloadNuxtApp para forzar recarga completa y limpiar estado
+    await navigateTo('/login', { replace: true, external: true });
+  } catch (error) {
+    console.error('Error al cerrar sesión:', error);
+  }
 }
 
 const navigationItems = computed(() => [
@@ -30,8 +42,8 @@ const navigationItems = computed(() => [
 
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
-    <!-- Navbar -->
-    <nav class="bg-white dark:bg-gray-800 shadow">
+    <!-- Navbar (solo si está logueado y no es ruta pública) -->
+    <nav v-if="showNavbar" class="bg-white dark:bg-gray-800 shadow">
       <UContainer>
         <div class="flex items-center justify-between h-16">
           <!-- Logo y navegación -->
@@ -41,7 +53,7 @@ const navigationItems = computed(() => [
             </NuxtLink>
 
             <!-- Links de navegación -->
-            <div v-if="loggedIn" class="hidden md:flex space-x-1">
+            <div class="hidden md:flex space-x-1">
               <UButton
                 v-for="item in navigationItems"
                 :key="item.to"
@@ -55,7 +67,7 @@ const navigationItems = computed(() => [
           </div>
 
           <!-- Usuario y logout -->
-          <div v-if="loggedIn" class="flex items-center space-x-4">
+          <div class="flex items-center space-x-4">
             <div class="text-sm text-gray-700 dark:text-gray-300">
               {{ user?.email }}
             </div>
@@ -68,19 +80,12 @@ const navigationItems = computed(() => [
               Salir
             </UButton>
           </div>
-
-          <!-- Login button para usuarios no autenticados -->
-          <div v-else>
-            <UButton to="/login" icon="i-heroicons-arrow-right-on-rectangle">
-              Iniciar Sesión
-            </UButton>
-          </div>
         </div>
       </UContainer>
     </nav>
 
     <!-- Contenido de la página -->
-    <main class="pt-4">
+    <main :class="showNavbar ? 'pt-4' : ''">
       <slot />
     </main>
   </div>
