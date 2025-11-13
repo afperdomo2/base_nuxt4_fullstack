@@ -1,10 +1,9 @@
 <script setup lang="ts">
 definePageMeta({
   middleware: 'auth',
-})
+});
 
-const { user } = useUserSession()
-
+const { user } = useUserSession();
 </script>
 
 <template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { login } from '~/services/auth.service';
+
 definePageMeta({
   middleware: 'guest',
 });
@@ -16,10 +18,7 @@ async function handleLogin() {
   error.value = '';
 
   try {
-    await $fetch('/api/auth/login', {
-      method: 'POST',
-      body: credentials,
-    });
+    await login(credentials);
 
     // Refrescar la sesión
     const { fetch: refreshSession } = useUserSession();

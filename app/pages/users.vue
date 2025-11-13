@@ -1,36 +1,24 @@
 <script setup lang="ts">
+import {
+  getUsers,
+  createUser as createUserService,
+  updateUser,
+  deleteUser as deleteUserService,
+  type User,
+} from '~/services/user.service';
+
 definePageMeta({
   middleware: 'auth',
 });
 
 // Estado reactivo
-const users = ref<
-  Array<{
-    id: number;
-    email: string;
-    name: string | null;
-    createdAt: string;
-    updatedAt: string;
-  }>
->([]);
+const users = ref<User[]>([]);
 const loading = ref(false);
 const showCreateModal = ref(false);
 const showEditModal = ref(false);
 const showDeleteModal = ref(false);
-const editingUser = ref<{
-  id: number;
-  email: string;
-  name: string | null;
-  createdAt: string;
-  updatedAt: string;
-} | null>(null);
-const deletingUser = ref<{
-  id: number;
-  email: string;
-  name: string | null;
-  createdAt: string;
-  updatedAt: string;
-} | null>(null);
+const editingUser = ref<User | null>(null);
+const deletingUser = ref<User | null>(null);
 
 // Formularios
 const createForm = reactive({
@@ -49,11 +37,8 @@ const editForm = reactive({
 async function loadUsers() {
   loading.value = true;
   try {
-    console.log('🔄 Iniciando carga de usuarios...');
-    const response = await $fetch('/api/users');
-    console.log('✅ Respuesta recibida:', response);
+    const response = await getUsers();
     users.value = response.data || [];
-    console.log('📊 Usuarios cargados:', users.value.length);
   } catch (error) {
     console.error('❌ Error al cargar usuarios:', error);
   } finally {
@@ -64,10 +49,7 @@ async function loadUsers() {
 // Crear usuario
 async function createUser() {
   try {
-    await $fetch('/api/users', {
-      method: 'POST',
-      body: createForm,
-    });
+    await createUserService(createForm);
 
     // Limpiar formulario y cerrar modal
     Object.assign(createForm, { email: '', password: '', name: '' });
@@ -103,13 +85,7 @@ async function editUser() {
       updateData.password = editForm.password;
     }
 
-    await fetch(`/api/users/${editingUser.value.id}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(updateData),
-    });
+    await updateUser(editingUser.value.id, updateData);
 
     // Cerrar modal y recargar
     showEditModal.value = false;
@@ -129,9 +105,7 @@ async function deleteUser() {
   if (!deletingUser.value) return;
 
   try {
-    await fetch(`/api/users/${deletingUser.value.id}`, {
-      method: 'DELETE',
-    });
+    await deleteUserService(deletingUser.value.id);
 
     showDeleteModal.value = false;
     deletingUser.value = null;
@@ -146,13 +120,7 @@ async function deleteUser() {
 }
 
 // Abrir modal de edición
-function openEditModal(user: {
-  id: number;
-  email: string;
-  name: string | null;
-  createdAt: string;
-  updatedAt: string;
-}) {
+function openEditModal(user: User) {
   editingUser.value = user;
   Object.assign(editForm, {
     email: user.email,
@@ -163,13 +131,7 @@ function openEditModal(user: {
 }
 
 // Abrir modal de eliminación
-function openDeleteModal(user: {
-  id: number;
-  email: string;
-  name: string | null;
-  createdAt: string;
-  updatedAt: string;
-}) {
+function openDeleteModal(user: User) {
   deletingUser.value = user;
   showDeleteModal.value = true;
 }

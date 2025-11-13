@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { register } from '~/services/auth.service';
+
 definePageMeta({
   middleware: 'guest',
 });
@@ -25,13 +27,10 @@ async function handleRegister() {
   }
 
   try {
-    await $fetch('/api/auth/register', {
-      method: 'POST',
-      body: {
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
-      },
+    await register({
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
     });
 
     // Refrescar la sesión

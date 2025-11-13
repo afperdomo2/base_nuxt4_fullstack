@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { updateUser } from '~/services/user.service';
+
 definePageMeta({
   middleware: 'auth',
 });
@@ -28,12 +30,9 @@ async function updateProfile() {
 
   loading.value = true;
   try {
-    const response = await $fetch(`/api/users/${user.value.id}`, {
-      method: 'PUT',
-      body: {
-        email: profileForm.email,
-        name: profileForm.name || null,
-      },
+    const response = await updateUser(user.value.id, {
+      email: profileForm.email,
+      name: profileForm.name || null,
     });
 
     if (response.success) {
@@ -87,11 +86,8 @@ async function changePassword() {
 
   passwordLoading.value = true;
   try {
-    await $fetch(`/api/users/${user.value.id}`, {
-      method: 'PUT',
-      body: {
-        password: passwordForm.newPassword,
-      },
+    await updateUser(user.value.id, {
+      password: passwordForm.newPassword,
     });
 
     // Limpiar formulario

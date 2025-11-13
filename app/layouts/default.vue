@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { logout as logoutService } from '~/services/auth.service';
+
 const { loggedIn, user, clear } = useUserSession();
 
 async function logout() {
-  await $fetch('/api/auth/logout', { method: 'POST' });
+  await logoutService();
   clear();
   await navigateTo('/login');
 }
