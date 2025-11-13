@@ -18,6 +18,11 @@ const navigationItems = computed(() => [
     icon: 'i-heroicons-users',
     to: '/users',
   },
+  {
+    label: 'Mi Perfil',
+    icon: 'i-heroicons-user-circle',
+    to: '/profile',
+  },
 ]);
 </script>
 

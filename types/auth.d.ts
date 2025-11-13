@@ -3,6 +3,8 @@ declare module '#auth-utils' {
     id: number
     email: string
     name: string | null
+    createdAt?: string
+    updatedAt?: string
   }
 
   interface UserSession {
