@@ -1,6 +1,6 @@
 # Nuxt Fullstack Application
 
-Aplicación fullstack moderna con autenticación y gestión de usuarios, construida con Nuxt 3, Prisma, y PostgreSQL.
+Aplicación fullstack moderna con autenticación y gestión de usuarios, construida con Nuxt 4, Prisma, y PostgreSQL.
 
 ## 🚀 Stack Tecnológico
 
@@ -157,7 +157,7 @@ export default defineNuxtConfig({
 
 ## 📚 Recursos
 
-- [Nuxt 3](https://nuxt.com)
+- [Nuxt 4](https://nuxt.com)
 - [Nuxt UI](https://ui.nuxt.com)
 - [Prisma](https://www.prisma.io)
 - [Nuxt Auth Utils](https://github.com/Atinux/nuxt-auth-utils)
