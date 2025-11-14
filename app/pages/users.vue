@@ -11,6 +11,7 @@ definePageMeta({
   middleware: 'auth',
 });
 
+const toast = useToast();
 const { formatDate, fromNow } = useDatetime();
 
 // Estado reactivo
@@ -71,11 +72,21 @@ async function createUser() {
     await loadUsers();
 
     // Notificación de éxito
-    alert('Usuario creado exitosamente');
+    toast.add({
+      title: 'Usuario creado',
+      description: 'El usuario ha sido creado exitosamente',
+      color: 'success',
+      icon: 'i-heroicons-check-circle',
+    });
   } catch (error: unknown) {
     console.error('Error al crear usuario:', error);
     const err = error as { data?: { message?: string } };
-    alert(err.data?.message || 'Error al crear usuario');
+    toast.add({
+      title: 'Error',
+      description: err.data?.message || 'Error al crear usuario',
+      color: 'error',
+      icon: 'i-heroicons-x-circle',
+    });
   }
 }
 
@@ -109,11 +120,21 @@ async function editUser() {
     editingUser.value = null;
     await loadUsers();
 
-    alert('Usuario actualizado exitosamente');
+    toast.add({
+      title: 'Usuario actualizado',
+      description: 'El usuario ha sido actualizado exitosamente',
+      color: 'success',
+      icon: 'i-heroicons-check-circle',
+    });
   } catch (error) {
     console.error('Error al actualizar usuario:', error);
     const err = error as { data?: { message?: string } };
-    alert(err.data?.message || 'Error al actualizar usuario');
+    toast.add({
+      title: 'Error',
+      description: err.data?.message || 'Error al actualizar usuario',
+      color: 'error',
+      icon: 'i-heroicons-x-circle',
+    });
   }
 }
 
@@ -128,11 +149,21 @@ async function deleteUser() {
     deletingUser.value = null;
     await loadUsers();
 
-    alert('Usuario eliminado exitosamente');
+    toast.add({
+      title: 'Usuario eliminado',
+      description: 'El usuario ha sido eliminado exitosamente',
+      color: 'success',
+      icon: 'i-heroicons-check-circle',
+    });
   } catch (error) {
     console.error('Error al eliminar usuario:', error);
     const err = error as { data?: { message?: string } };
-    alert(err.data?.message || 'Error al eliminar usuario');
+    toast.add({
+      title: 'Error',
+      description: err.data?.message || 'Error al eliminar usuario',
+      color: 'error',
+      icon: 'i-heroicons-x-circle',
+    });
   }
 }
 
