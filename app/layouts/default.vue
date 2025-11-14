@@ -22,21 +22,9 @@ async function logout() {
 }
 
 const navigationItems = computed(() => [
-  {
-    label: 'Inicio',
-    icon: 'i-heroicons-home',
-    to: '/',
-  },
-  {
-    label: 'Usuarios',
-    icon: 'i-heroicons-users',
-    to: '/users',
-  },
-  {
-    label: 'Mi Perfil',
-    icon: 'i-heroicons-user-circle',
-    to: '/profile',
-  },
+  { label: 'Inicio', icon: 'i-heroicons-home', to: '/' },
+  { label: 'Usuarios', icon: 'i-heroicons-users', to: '/users' },
+  { label: 'Mi Perfil', icon: 'i-heroicons-user-circle', to: '/profile' },
 ]);
 </script>
 

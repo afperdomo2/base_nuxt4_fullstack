@@ -44,9 +44,12 @@ async function handleLogin() {
         <h2 class="text-2xl font-bold text-center">Iniciar Sesión</h2>
       </template>
 
-      <form @submit.prevent="handleLogin" class="space-y-4">
+      <form class="space-y-4" @submit.prevent="handleLogin">
         <div class="space-y-2">
-          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+          <label
+            for="email"
+            class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+          >
             Email
           </label>
           <UInput
@@ -61,7 +64,10 @@ async function handleLogin() {
         </div>
 
         <div class="space-y-2">
-          <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+          <label
+            for="password"
+            class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+          >
             Contraseña
           </label>
           <UInput
